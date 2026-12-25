@@ -43,6 +43,10 @@ desktop.ini
 # Local notes, reports and crash dumps
 CLAUDE.md
 CLAUDE.local.md
+AGENTS.md
+CONTEXT.md
+_meta/
+_archive/
 security-audit-report.md
 *.dmp
 

@@ -144,7 +144,7 @@ the job list; `store.lock` (re-entrant) guards all store data. Code inside `appl
 | Start-up, `nxm://` links, single window | `app.py` (`main`, `register_nxm`, `HandOver`) | `tests/test_app.py` |
 
 ## Files that are not code
-- `CP2077 AI Mod Manager.exe`: build output. Never edit it; rebuild it (see `CLAUDE.md`).
+- `CP2077 AI Mod Manager.exe`: build output. Never edit it; rebuild it (see `AGENTS.md` and `_meta/rules.md`).
 - `local_ai/MODEL.md`: model license notes. `local_ai/model/` and `local_ai/engine/` are downloaded, not in git.
 - `.github/workflows/tests.yml`: runs all tests on Windows for each push and pull request.
 
@@ -702,7 +702,7 @@ Uses: app.py, manager_ui/ui.py
 - L16 `LINK` (constant)
 - L19 class `StartUp`
 
-### `tests/test_browser.py` (313 lines)
+### `tests/test_browser.py` (338 lines)
 The hidden-browser auto-clicker: WebSocket framing, the nxm:// capture and the Clicker flow, plus the controller wiring (a waiting job goes to the ...
 Uses: downloads/nexus_browser.py, manager_ui/controller.py, shared/store.py, tests/helpers.py
 
@@ -715,7 +715,8 @@ Uses: downloads/nexus_browser.py, manager_ui/controller.py, shared/store.py, tes
 - L127 class `ClickerFlow`
 - L215 class `FakeClicker`: Stands in for the real Clicker in the controller wiring test: records the jobs it is asked to click.
 - L228 class `FindBrowser`
-- L243 class `Wiring`: The controller hands waiting jobs to the clicker, not to the user's browser, when the setting is on.
+- L243 class `CloseTab`
+- L268 class `Wiring`: The controller hands waiting jobs to the clicker, not to the user's browser, when the setting is on.
 
 ### `tests/test_code_map.py` (28 lines)
 tools/code_map.py: the generated index of CODE_MAP.md.
